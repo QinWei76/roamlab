@@ -73,6 +73,14 @@ export const navigation = {
     "status": "planned",
     "requiresAuth": true
   },
+  "expertCenter": {
+    "id": "expertCenter",
+    "label": "Expert Center",
+    "href": "/expert-center",
+    "description": "Explore future expert services",
+    "status": "existing",
+    "requiresAuth": false
+  },
   "me": {
     "id": "me",
     "label": "Me",
