@@ -78,6 +78,13 @@ export const routeRegistry: readonly RouteEntry[] = [
   existing("/wild-plan/destination", "reality", {"legacy":true}),
   existing("/wild-plan", "reality", {"legacy":true}),
   existing("/wild-plan/route", "reality", {"legacy":true}),
+  existing("/my-worlds", "adventure", {status:"placeholder",visual:"placeholder",interaction:"unverified",data:"planned",requiresAuth:true,note:"11C skeleton only; authentication policy not enforced."}),
+  existing("/adventure/intelligence", "adventure", {status:"placeholder",visual:"placeholder",interaction:"unverified",data:"planned",requiresAuth:true,note:"11C skeleton only; authentication policy not enforced."}),
+  existing("/adventure/prepare", "adventure", {status:"placeholder",visual:"placeholder",interaction:"unverified",data:"planned",requiresAuth:true,note:"11C skeleton only; authentication policy not enforced."}),
+  existing("/adventure/journey", "adventure", {status:"placeholder",visual:"placeholder",interaction:"unverified",data:"planned",requiresAuth:true,note:"11C skeleton only; authentication policy not enforced."}),
+  existing("/adventure/debrief", "adventure", {status:"placeholder",visual:"placeholder",interaction:"unverified",data:"planned",requiresAuth:true,note:"11C skeleton only; authentication policy not enforced."}),
+  existing("/reality", "reality", {status:"placeholder",visual:"placeholder",interaction:"unverified",data:"planned",requiresAuth:true,note:"11C skeleton only; authentication policy not enforced."}),
+  existing("/my-real-trips", "reality", {status:"placeholder",visual:"placeholder",interaction:"unverified",data:"planned",requiresAuth:true,note:"11C skeleton only; authentication policy not enforced."}),
 ];
 // Future routes are intentionally not assigned URLs until the corresponding
 // skeleton batch approves them. Do not expose unimplemented links.
