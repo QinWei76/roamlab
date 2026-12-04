@@ -33,7 +33,7 @@ export function Header({ items = [] }: { items?: readonly NavItem[] }) {
       <button type="button" className={styles.button} aria-expanded={open} aria-controls="roam-shell-menu" onClick={() => setOpen(v => !v)}>Menu</button>
     </div>
     {open && <nav id="roam-shell-menu" aria-label="Main menu" className={styles.menu}>
-      {[{label:"Home",href:"/"}, {label:"Gear Lab",href:navigation.gearLab.href}, ...items].map(item => <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}
+      {[navigation.home, navigation.gearLab, navigation.expertCenter, ...items].filter((item, index, all) => all.findIndex(other => other.href === item.href) === index).map(item => <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}
     </nav>}
   </header>;
 }
