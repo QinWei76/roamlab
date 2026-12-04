@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { navigation } from "../../config/navigation";
 import styles from "./RoamShell.module.css";
@@ -53,6 +53,25 @@ export function PageStatus({ state, message, onRetry }: { state: PageState; mess
   return <section className={styles.status} role={state === "error" ? "alert" : "status"} aria-busy={state === "loading"}><p>{message ?? stateCopy[state]}</p>{state === "error" && onRetry && <InteractiveButton onClick={onRetry}>Try again</InteractiveButton>}</section>;
 }
 
-export function Placeholder({ description, backHref = "/" }: { description: string; backHref?: string }) {
-  return <section className={styles.status}><p className={styles.eyebrow}>COMING SOON</p><p>{description}</p><InteractiveButton href={backHref}>Go back</InteractiveButton></section>;
+export function Placeholder({ description, backHref }: { description: string; backHref?: string }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  function goBack() {
+    const parent = pathname.replace(/\/$/, "").split("/").slice(0, -1).join("/") || "/";
+    const fallback = backHref ?? parent;
+    // Navigation API exposes the previous entry when supported, including SPA navigation.
+    const nav = (window as unknown as { navigation?: { currentEntry?: { index: number }; entries: () => { index: number; url?: string }[] } }).navigation;
+    if (nav?.currentEntry) {
+      const previous = nav.entries().find(entry => entry.index === nav.currentEntry!.index - 1);
+      if (previous?.url && new URL(previous.url).origin === window.location.origin) {
+        router.back();
+        return;
+      }
+    } else if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) {
+      router.back();
+      return;
+    }
+    router.push(fallback);
+  }
+  return <section className={styles.status}><p className={styles.eyebrow}>COMING SOON</p><p>{description}</p><InteractiveButton onClick={goBack}>Go back</InteractiveButton></section>;
 }
