@@ -19,6 +19,7 @@ export default function MyGearPage() {
         .my-gear-art img {display:block;width:100%;height:auto;pointer-events:none;}
         .my-gear-hot {position:absolute;display:block;z-index:4;pointer-events:auto;}
         .my-gear-hot:focus-visible,.my-gear-menu summary:focus-visible {outline:2px solid #fff0d9;outline-offset:-3px;}
+        .my-gear-manual-label {position:absolute;left:3%;bottom:5%;padding:5px 8px;border:1px solid #c99a59;border-radius:4px;background:rgba(42,25,13,.94);color:#fff0d9;font-size:clamp(10px,2.8vw,16px);font-weight:600;line-height:1.2;white-space:nowrap;}
         .my-gear-menu {position:absolute;left:87%;top:2%;width:13%;height:8%;z-index:5;}
         .my-gear-menu summary {display:block;width:100%;height:100%;cursor:pointer;list-style:none;}
         .my-gear-menu summary::-webkit-details-marker {display:none;}
@@ -34,6 +35,7 @@ export default function MyGearPage() {
         <img src="/my-gear-mobile.webp?v=2" width={941} height={1672} alt="RoamLab My Gear — Real Gear, Virtual Gear, Gear Market" fetchPriority="high" />
         <Link className={`my-gear-hot my-gear-extra-feedback${pressed === n.home.href ? " is-pressed" : ""}`} style={{left:"3%",top:"1%",width:"35%",height:"9%"}} href={n.home.href} onClick={(event) => feedback(event, n.home.href)} aria-label="Home"/>
         <Link className={`my-gear-hot my-gear-extra-feedback${pressed === n.me.href ? " is-pressed" : ""}`} style={{left:"74%",top:"2%",width:"13%",height:"8%"}} href={n.me.href} onClick={(event) => feedback(event, n.me.href)} aria-label="Account"/>
+        <Link className={`my-gear-hot my-gear-extra-feedback${pressed === "/gear-room/my-gear/field-manual" ? " is-pressed" : ""}`} style={{left:"0%",top:"40%",width:"25%",height:"9%"}} href="/gear-room/my-gear/field-manual" onClick={(event) => feedback(event, "/gear-room/my-gear/field-manual")} aria-label="My Field Manual"><span className="my-gear-manual-label">My Field Manual</span></Link>
         <details className="my-gear-menu">
           <summary className="my-gear-extra-feedback" aria-label="Toggle navigation menu"/>
           <nav aria-label="Site navigation"><Link className={`my-gear-extra-feedback${pressed === "/gear-room" ? " is-pressed" : ""}`} href="/gear-room" onClick={(event) => feedback(event, "/gear-room")}>Gear Room</Link>{Object.values(n).map(item => <Link className={`my-gear-extra-feedback${pressed === item.href ? " is-pressed" : ""}`} key={item.id} href={item.href} onClick={(event) => feedback(event, item.href)}>{item.label}</Link>)}</nav>
