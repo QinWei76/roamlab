@@ -1,0 +1,3 @@
+import { PageShell, Placeholder, InteractiveButton } from "../../components/shared/RoamShell";
+const items = [{"label":"Find an Expert","href":"/expert-center/find"},{"label":"Ask an Expert","href":"/expert-center/ask"},{"label":"Request Board","href":"/expert-center/request-board"},{"label":"Become an Expert","href":"/expert-center/become"}];
+export default function Page() { return <PageShell title="Expert Center" menuItems={items}><Placeholder description="Connect with outdoor experts. Expert services are not available yet."/><div style={{display:"grid",gap:12,marginTop:24}}>{items.map(item => <InteractiveButton key={item.href} href={item.href}>{item.label}</InteractiveButton>)}</div></PageShell>; }
