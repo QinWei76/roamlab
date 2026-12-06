@@ -1,0 +1,2 @@
+import { PageShell, Placeholder, InteractiveButton } from "../../../components/shared/RoamShell";
+export default function Page() { return <PageShell title="My Room" activePath="/me"><Placeholder description="Your personal explorer room and collections will appear here." backHref="/me" /><div style={{display:"grid",gap:12,marginTop:24}}><InteractiveButton href="/me/decorate">Decorate My Room</InteractiveButton><InteractiveButton href="/me/decoration-market">Decoration Market</InteractiveButton></div></PageShell>; }
