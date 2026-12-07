@@ -11,21 +11,21 @@ const systems = [
     title: "First Setup",
     description: "Start with the essentials.",
     image: "/first-setup.jpg",
-    href: "/gear-builder",
+    href: "/gear-room",
   },
   {
     number: "02",
     title: "Upgrade Gear",
     description: "Improve comfort and capability.",
     image: "/upgrade-gear.jpg",
-    href: "/gear-builder",
+    href: "/gear-room",
   },
   {
     number: "03",
     title: "Complete System",
     description: "Build around your vehicle.",
     image: "/complete-system.jpg",
-    href: "/gear-builder",
+    href: "/gear-room",
   },
 ];
 
@@ -60,7 +60,7 @@ export default function StartHerePage() {
           <Link href="/" className="startHereLogo">ROAMLAB</Link>
           <nav className="startHereNav">
             <Link href="/">HOME</Link>
-            <Link href="/wild-plan">YOUR WILD PLAN</Link>
+            <Link href="/adventure/create">YOUR WILD PLAN</Link>
           </nav>
         </div>
 
