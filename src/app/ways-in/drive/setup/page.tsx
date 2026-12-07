@@ -176,7 +176,7 @@ export default function TripStylePage() {
           </div>
 
           <Link
-            href="/signin"
+            href="/me"
             className="trip2-signin"
           >
             SIGN IN
