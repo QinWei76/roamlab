@@ -108,7 +108,7 @@ export default function DrivePage() {
           </div>
 
           <Link
-            href="/signin"
+            href="/me"
             className="drv2-signin"
           >
             SIGN IN
