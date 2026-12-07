@@ -28,6 +28,9 @@ export default function GearRoomPage() {
         .gear-room-hot:focus-visible,.gear-room-menu summary:focus-visible {outline:2px solid #fff0d9;outline-offset:-3px;}
         .gear-room-menu {position:absolute;left:87%;top:2%;width:13%;height:8%;z-index:5;}
         .gear-room-menu summary {display:block;width:100%;height:100%;cursor:pointer;list-style:none;}
+        .gear-room-menu[open] {z-index:100 !important;}
+        .gear-room-menu .roam-menu-dismiss {position:fixed;inset:0;width:100vw;height:100dvh;background:transparent;border:0;padding:0;z-index:0;cursor:default;}
+        .gear-room-menu[open] summary,.gear-room-menu[open] nav {z-index:1;}
         .gear-room-menu summary::-webkit-details-marker {display:none;}
         .gear-room-menu nav {position:absolute;right:0;top:100%;width:min(78vw,320px);background:#21170e;color:#fff0d9;padding:12px;line-height:1.4;border:1px solid #a68b65;}
         .gear-room-menu nav a {display:block;color:inherit;padding:10px;text-decoration:none;}
@@ -44,6 +47,7 @@ export default function GearRoomPage() {
         <Link className={`gear-room-hot gear-room-feedback${pressed === "/gear-room/my-gear" ? " is-pressed" : ""}`} style={{left:"4.6%",top:"48.1%",width:"91.1%",height:"9.8%"}} href="/gear-room/my-gear" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return; event.preventDefault(); if (timer.current !== null) return; setPressed("/gear-room/my-gear"); timer.current = setTimeout(() => { timer.current = null; setPressed(null); router.push("/gear-room/my-gear"); }, 150); }} aria-label="My Gear"/>
         <details ref={menuRef} className="gear-room-menu">
           <summary className="gear-room-extra-feedback" aria-label="Toggle navigation menu"/>
+          <button type="button" aria-label="Close menu" className="roam-menu-dismiss" onClick={() => { if (menuRef.current) menuRef.current.open = false; }} />
           <nav aria-label="Site navigation" onClick={event => { if (event.target instanceof Element && event.target.closest("a")) { const menu = menuRef.current; if (menu) window.setTimeout(() => { menu.open = false; }, 150); } }}>{globalMenu.map(item => <Link className={`gear-room-extra-feedback${pressed === item.href ? " is-pressed" : ""}`} key={item.id} href={item.href} onClick={(event) => feedback(event, item.href)}>{item.label}</Link>)}</nav>
         </details>
       </div>
