@@ -84,7 +84,7 @@ export default function GearPage() {
         </nav>
 
         <div className={styles.headerActions}>
-          <Link href="/signin" className={styles.signIn}>
+          <Link href="/me" className={styles.signIn}>
             SIGN IN
           </Link>
 
