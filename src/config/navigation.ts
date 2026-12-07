@@ -22,7 +22,7 @@ export const navigation = {
     "label": "Explore Together",
     "href": "/adventure/together",
     "description": "Create and plan with friends",
-    "status": "planned",
+    "status": "existing",
     "requiresAuth": true
   },
   "bringToLife": {
@@ -54,7 +54,7 @@ export const navigation = {
     "label": "My Adventures",
     "href": "/my-adventures",
     "description": "Manage personal adventures",
-    "status": "planned",
+    "status": "existing",
     "requiresAuth": true
   },
   "gearLab": {
@@ -70,7 +70,7 @@ export const navigation = {
     "label": "My Stories",
     "href": "/my-stories",
     "description": "Manage personal stories",
-    "status": "planned",
+    "status": "existing",
     "requiresAuth": true
   },
   "expertCenter": {
@@ -86,7 +86,11 @@ export const navigation = {
     "label": "Me",
     "href": "/me",
     "description": "Manage account and explorers",
-    "status": "planned",
+    "status": "existing",
     "requiresAuth": true
-  }
+  },
+  "fieldLibrary": {"id":"fieldLibrary","label":"Field Library","href":"/field-library","description":"Explore outdoor knowledge","status":"existing","requiresAuth":false},
+  "storyStudio": {"id":"storyStudio","label":"Story Studio","href":"/story-studio","description":"Create expedition stories","status":"existing","requiresAuth":false},
+  "community": {"id":"community","label":"Community","href":"/community","description":"Connect with explorers","status":"existing","requiresAuth":false},
+  "creatorStudio": {"id":"creatorStudio","label":"Creator Studio","href":"/creator-studio","description":"Explore creation tools","status":"existing","requiresAuth":false}
 } as const;
