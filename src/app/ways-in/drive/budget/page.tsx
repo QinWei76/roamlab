@@ -317,7 +317,7 @@ export default function BudgetPage() {
           </div>
 
           <Link
-            href="/signin"
+            href="/me"
             className="budget2-signin"
           >
             SIGN IN
