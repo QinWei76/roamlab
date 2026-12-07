@@ -4,17 +4,17 @@ import "./preview.css";
 const areas = [
   { label: "Create Your Explorer — customize your character", className: "explorer", href: "/explorer/create" },
   { label: "Build Your Adventure — create a virtual adventure", className: "adventure", href: "/adventure/create" },
-  { label: "Explore Together — preview", className: "together", href: "/start-here" },
-  { label: "Bring It to Life — real trip planning", className: "real", href: "/ways-in" },
-  { label: "Share Your Story — journal", className: "story", href: "/journal" },
+  { label: "Explore Together — preview", className: "together", href: "/adventure/together" },
+  { label: "Bring It to Life — real trip planning", className: "real", href: "/reality-transition" },
+  { label: "Share Your Story — journal", className: "story", href: "/story-studio" },
 ];
 
 const tabs = [
-  { label: "Home", href: "/digireal-preview", icon: "⌂" },
-  { label: "My Adventures", href: "/wild-plan", icon: "◇" },
-  { label: "Gear Lab", href: "/gear", icon: "▣" },
-  { label: "My Stories", href: "/journal", icon: "▤" },
-  { label: "Me", href: "/start-here", icon: "♙" },
+  { label: "Home", href: "/", icon: "⌂" },
+  { label: "My Adventures", href: "/my-adventures", icon: "◇" },
+  { label: "Gear Lab", href: "/gear-room", icon: "▣" },
+  { label: "My Stories", href: "/my-stories", icon: "▤" },
+  { label: "Me", href: "/me", icon: "♙" },
 ];
 
 export default function DigiRealPreview() {
@@ -28,8 +28,8 @@ export default function DigiRealPreview() {
           alt="RoamLab DigiReal Adventure. Two illustrated explorers planning an adventure in the mountains."
           draggable={false}
         />
-        <Link href="/start-here" className="digireal-hotspot account" aria-label="Account / get started" />
-        <Link href="/start-here" className="digireal-hotspot menu" aria-label="Menu / get started" />
+        <Link href="/explorer/create" className="digireal-hotspot account" aria-label="Account / get started" />
+        <Link href="/explorer/create" className="digireal-hotspot menu" aria-label="Menu / get started" />
         {areas.map((area) => (
           <Link
             key={area.className}
