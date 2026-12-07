@@ -400,7 +400,7 @@ export default function WildMatchesPage() {
             DESTINATION DISCOVERY
           </span>
 
-          <Link href="/wild-plan">
+          <Link href="/adventure/create">
             YOUR WILD PLAN
           </Link>
         </div>
