@@ -1400,7 +1400,7 @@ export default function DurationPage() {
             </div>
 
             <Link
-              href="/signin"
+              href="/me"
               className="duration2-signin"
             >
               SIGN IN
