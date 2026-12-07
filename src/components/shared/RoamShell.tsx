@@ -4,6 +4,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { navigation, globalMenu } from "../../config/navigation";
 import styles from "./RoamShell.module.css";
+import { useDismissMenu } from "./useDismissMenu";
 
 export function InteractiveButton({ children, href, onClick, disabled = false }: { children: ReactNode; href?: string; onClick?: () => void; disabled?: boolean }) {
   const router = useRouter();
@@ -26,7 +27,8 @@ export function InteractiveButton({ children, href, onClick, disabled = false }:
 export type NavItem = { label: string; href: string };
 export function Header({ items = [] }: { items?: readonly NavItem[] }) {
   const [open, setOpen] = useState(false);
-  return <header className={styles.header}>
+  const menuRef = useDismissMenu<HTMLElement>(() => setOpen(false));
+  return <header ref={menuRef} className={styles.header}>
     <Link href="/">ROAMLAB</Link>
     <div className={styles.controls}>
       <InteractiveButton href={navigation.me.href}>Me</InteractiveButton>
