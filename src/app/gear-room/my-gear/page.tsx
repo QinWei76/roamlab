@@ -24,6 +24,9 @@ export default function MyGearPage() {
         .my-gear-manual-label {position:absolute;left:3%;bottom:5%;padding:5px 8px;border:1px solid #c99a59;border-radius:4px;background:rgba(42,25,13,.94);color:#fff0d9;font-size:clamp(10px,2.8vw,16px);font-weight:600;line-height:1.2;white-space:nowrap;}
         .my-gear-menu {position:absolute;left:87%;top:2%;width:13%;height:8%;z-index:5;}
         .my-gear-menu summary {display:block;width:100%;height:100%;cursor:pointer;list-style:none;}
+        .my-gear-menu[open] {z-index:100 !important;}
+        .my-gear-menu .roam-menu-dismiss {position:fixed;inset:0;width:100vw;height:100dvh;background:transparent;border:0;padding:0;z-index:0;cursor:default;}
+        .my-gear-menu[open] summary,.my-gear-menu[open] nav {z-index:1;}
         .my-gear-menu summary::-webkit-details-marker {display:none;}
         .my-gear-menu nav {position:absolute;right:0;top:100%;width:min(78vw,320px);background:#21170e;color:#fff0d9;padding:12px;line-height:1.4;border:1px solid #a68b65;}
         .my-gear-menu nav a {display:block;color:inherit;padding:10px;text-decoration:none;}
@@ -40,6 +43,7 @@ export default function MyGearPage() {
         <Link className={`my-gear-hot my-gear-extra-feedback${pressed === "/gear-room/my-gear/field-manual" ? " is-pressed" : ""}`} style={{left:"0%",top:"40%",width:"25%",height:"9%"}} href="/gear-room/my-gear/field-manual" onClick={(event) => feedback(event, "/gear-room/my-gear/field-manual")} aria-label="My Field Manual"><span className="my-gear-manual-label">My Field Manual</span></Link>
         <details ref={menuRef} className="my-gear-menu">
           <summary className="my-gear-extra-feedback" aria-label="Toggle navigation menu"/>
+          <button type="button" aria-label="Close menu" className="roam-menu-dismiss" onClick={() => { if (menuRef.current) menuRef.current.open = false; }} />
           <nav aria-label="Site navigation" onClick={event => { if (event.target instanceof Element && event.target.closest("a")) { const menu = menuRef.current; if (menu) window.setTimeout(() => { menu.open = false; }, 150); } }}>{globalMenu.map(item => <Link className={`my-gear-extra-feedback${pressed === item.href ? " is-pressed" : ""}`} key={item.id} href={item.href} onClick={(event) => feedback(event, item.href)}>{item.label}</Link>)}</nav>
         </details>
       </div>
