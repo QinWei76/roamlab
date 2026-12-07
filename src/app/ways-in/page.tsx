@@ -83,7 +83,7 @@ export default function WaysInPage() {
               EXPLORE
             </Link>
 
-            <Link href="/wild-plan">
+            <Link href="/adventure/create">
               PLAN
             </Link>
 
@@ -113,7 +113,7 @@ export default function WaysInPage() {
           </div>
 
           <Link
-            href="/signin"
+            href="/me"
             className="wv2-signin"
           >
             SIGN IN
