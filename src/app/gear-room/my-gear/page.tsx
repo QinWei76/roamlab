@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { navigation as n, globalMenu } from "../../../config/navigation";
+import { useDismissMenu } from "../../../components/shared/useDismissMenu";
 
 export default function MyGearPage() {
+  const menuRef = useDismissMenu<HTMLDetailsElement>(el => { el.open = false; });
   const router = useRouter();
   const [pressed, setPressed] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -36,9 +38,9 @@ export default function MyGearPage() {
         <Link className={`my-gear-hot my-gear-extra-feedback${pressed === n.home.href ? " is-pressed" : ""}`} style={{left:"3%",top:"1%",width:"35%",height:"9%"}} href={n.home.href} onClick={(event) => feedback(event, n.home.href)} aria-label="Home"/>
         <Link className={`my-gear-hot my-gear-extra-feedback${pressed === n.me.href ? " is-pressed" : ""}`} style={{left:"74%",top:"2%",width:"13%",height:"8%"}} href={n.me.href} onClick={(event) => feedback(event, n.me.href)} aria-label="Account"/>
         <Link className={`my-gear-hot my-gear-extra-feedback${pressed === "/gear-room/my-gear/field-manual" ? " is-pressed" : ""}`} style={{left:"0%",top:"40%",width:"25%",height:"9%"}} href="/gear-room/my-gear/field-manual" onClick={(event) => feedback(event, "/gear-room/my-gear/field-manual")} aria-label="My Field Manual"><span className="my-gear-manual-label">My Field Manual</span></Link>
-        <details className="my-gear-menu">
+        <details ref={menuRef} className="my-gear-menu">
           <summary className="my-gear-extra-feedback" aria-label="Toggle navigation menu"/>
-          <nav aria-label="Site navigation">{globalMenu.map(item => <Link className={`my-gear-extra-feedback${pressed === item.href ? " is-pressed" : ""}`} key={item.id} href={item.href} onClick={(event) => feedback(event, item.href)}>{item.label}</Link>)}</nav>
+          <nav aria-label="Site navigation" onClick={event => { if (event.target instanceof Element && event.target.closest("a")) { const menu = menuRef.current; if (menu) window.setTimeout(() => { menu.open = false; }, 150); } }}>{globalMenu.map(item => <Link className={`my-gear-extra-feedback${pressed === item.href ? " is-pressed" : ""}`} key={item.id} href={item.href} onClick={(event) => feedback(event, item.href)}>{item.label}</Link>)}</nav>
         </details>
       </div>
     </main>
