@@ -74,35 +74,35 @@ export default function DrivePage() {
 
         <nav className="drv2-nav">
           <div className="drv2-nav-links">
-            <Link href="/explore">
+            <Link href="/adventure/create">
               EXPLORE
             </Link>
 
-            <Link href="/plan">
+            <Link href="/adventure/create">
               PLAN
             </Link>
 
-            <Link href="/prepare">
+            <Link href="/gear-room">
               PREPARE
             </Link>
 
-            <Link href="/safety">
+            <Link href="/field-library">
               SAFETY
             </Link>
 
-            <Link href="/learn">
+            <Link href="/field-library">
               LEARN
             </Link>
 
-            <Link href="/journal">
+            <Link href="/story-studio">
               JOURNAL
             </Link>
 
-            <Link href="/stories">
+            <Link href="/story-studio">
               STORIES
             </Link>
 
-            <Link href="/badges">
+            <Link href="/me/passport">
               BADGES
             </Link>
           </div>
