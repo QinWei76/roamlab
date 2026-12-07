@@ -90,7 +90,7 @@ export default function AdventureCreatePage() {
     <main className="dac-page">
       <div className="dac-shell">
         <header className="dac-header">
-          <Link href="/digireal-preview" className="dac-back" aria-label="Back to DigiReal homepage">←</Link>
+          <Link href="/" className="dac-back" aria-label="Back to DigiReal homepage">←</Link>
           <div className="dac-brand"><strong>RoamLab</strong><span>DIGIREAL ADVENTURE</span></div>
           <span className="dac-progress">{step} / 3</span>
         </header>
