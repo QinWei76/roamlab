@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { navigation } from "../../config/navigation";
+import { navigation, globalMenu } from "../../config/navigation";
 import styles from "./RoamShell.module.css";
 
 export function InteractiveButton({ children, href, onClick, disabled = false }: { children: ReactNode; href?: string; onClick?: () => void; disabled?: boolean }) {
@@ -33,7 +33,7 @@ export function Header({ items = [] }: { items?: readonly NavItem[] }) {
       <button type="button" className={styles.button} aria-expanded={open} aria-controls="roam-shell-menu" onClick={() => setOpen(v => !v)}>Menu</button>
     </div>
     {open && <nav id="roam-shell-menu" aria-label="Main menu" className={styles.menu}>
-      {[navigation.home, navigation.createExplorer, navigation.buildAdventure, navigation.exploreTogether, navigation.gearLab, navigation.fieldLibrary, navigation.expertCenter, navigation.storyStudio, navigation.community, navigation.creatorStudio, navigation.me, ...items].filter((item, index, all) => all.findIndex(other => other.href === item.href) === index).map(item => <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}
+      {[...globalMenu, ...items].filter((item, index, all) => all.findIndex(other => other.href === item.href) === index).map(item => <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</Link>)}
     </nav>}
   </header>;
 }
