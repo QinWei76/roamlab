@@ -94,3 +94,5 @@ export const navigation = {
   "community": {"id":"community","label":"Community","href":"/community","description":"Connect with explorers","status":"existing","requiresAuth":false},
   "creatorStudio": {"id":"creatorStudio","label":"Creator Studio","href":"/creator-studio","description":"Explore creation tools","status":"existing","requiresAuth":false}
 } as const;
+
+export const globalMenu = [navigation.home, navigation.createExplorer, navigation.buildAdventure, navigation.exploreTogether, navigation.gearLab, navigation.fieldLibrary, navigation.expertCenter, navigation.storyStudio, navigation.community, navigation.creatorStudio, navigation.me] as const;
