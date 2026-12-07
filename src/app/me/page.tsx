@@ -64,15 +64,15 @@ const groups = [
     "items": [
       {
         "label": "My Real Gear",
-        "href": "/gear-room/my-gear/real-gear"
+        "href": "/gear-room/my-gear/real-gear?from=me"
       },
       {
         "label": "My Virtual Gear",
-        "href": "/gear-room/my-gear/virtual-gear"
+        "href": "/gear-room/my-gear/virtual-gear?from=me"
       },
       {
         "label": "My Loadouts",
-        "href": "/gear-room/my-gear/loadouts"
+        "href": "/gear-room/my-gear/loadouts?from=me"
       },
       {
         "label": "My Field Manual",
