@@ -183,7 +183,7 @@ export default function MidSizePowerPage() {
 
 
           <Link
-            href="/signin"
+            href="/me"
             className={styles.signIn}
           >
             SIGN IN
