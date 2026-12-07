@@ -59,9 +59,13 @@ export function Placeholder({ description, backHref }: { description: string; ba
   const router = useRouter();
   const pathname = usePathname();
   function goBack() {
+    // An explicit destination is authoritative (for example, ME pages opened from /me).
+    if (backHref) {
+      router.push(backHref);
+      return;
+    }
     const parent = pathname.replace(/\/$/, "").split("/").slice(0, -1).join("/") || "/";
-    const fallback = backHref ?? parent;
-    // Navigation API exposes the previous entry when supported, including SPA navigation.
+    // Use browser history only when no explicit destination was supplied.
     const nav = (window as unknown as { navigation?: { currentEntry?: { index: number }; entries: () => { index: number; url?: string }[] } }).navigation;
     if (nav?.currentEntry) {
       const previous = nav.entries().find(entry => entry.index === nav.currentEntry!.index - 1);
@@ -73,7 +77,7 @@ export function Placeholder({ description, backHref }: { description: string; ba
       router.back();
       return;
     }
-    router.push(fallback);
+    router.push(parent);
   }
   return <section className={styles.status}><p className={styles.eyebrow}>COMING SOON</p><p>{description}</p><InteractiveButton onClick={goBack}>Go back</InteractiveButton></section>;
 }
