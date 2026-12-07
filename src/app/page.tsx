@@ -29,7 +29,7 @@ function DesktopHome() {
         <Link href="/me/passport" className="desk-zone zone-badge" aria-label="Achievements" />
         <Link href="/adventure/create" className="desk-zone zone-explore" aria-label="Explore" />
         <Link href="/gear-room" className="desk-zone zone-checklist" aria-label="Checklist" />
-        <Link href="/adventure/create" className="desk-zone zone-vehicle" aria-label="Ways In" />
+        <Link href="/reality-transition" className="desk-zone zone-vehicle" aria-label="Bring to Life" />
         <Link href="/gear-room" className="desk-zone zone-backpack" aria-label="Prepare" />
         <Link href="/field-library" className="desk-zone zone-firstaid" aria-label="Safety" />
         <Link href="/field-library" className="desk-zone zone-guide" aria-label="Learn" />
