@@ -70,6 +70,9 @@ function MobileHome() {
         .mobile-v3-hot {position:absolute;display:block;z-index:2;}
         .mobile-v3-menu {position:absolute;left:89%;top:2%;width:11%;height:12%;z-index:5;}
         .mobile-v3-menu summary {display:block;width:100%;height:100%;cursor:pointer;list-style:none;}
+        .mobile-v3-menu[open] {z-index:100 !important;}
+        .mobile-v3-menu .roam-menu-dismiss {position:fixed;inset:0;width:100vw;height:100dvh;background:transparent;border:0;padding:0;z-index:0;cursor:default;}
+        .mobile-v3-menu[open] summary,.mobile-v3-menu[open] nav {z-index:1;}
         .mobile-v3-menu summary::-webkit-details-marker {display:none;}
         .mobile-v3-menu nav {position:absolute;right:0;top:100%;width:min(78vw,320px);max-height:70dvh;overflow-y:auto;background:#21170e;color:#fff0d9;padding:12px;line-height:1.4;border:1px solid #a68b65;}
         .mobile-v3-menu nav a {color:inherit;padding:10px;text-decoration:none;}
@@ -90,6 +93,7 @@ function MobileHome() {
         <Link className="mobile-v3-hot" style={{left:"78%",top:"2%",width:"11%",height:"12%"}} href={n.me.href} aria-label="Account" />
         <details ref={menuRef} className="mobile-v3-menu">
           <summary aria-label="Toggle navigation menu" />
+          <button type="button" aria-label="Close menu" className="roam-menu-dismiss" onClick={() => { if (menuRef.current) menuRef.current.open = false; }} />
           <nav aria-label="Site navigation" onClick={event => { if (event.target instanceof Element && event.target.closest("a")) { const menu = menuRef.current; if (menu) window.setTimeout(() => { menu.open = false; }, 150); } }}>{globalMenu.map(item => <Link key={item.id} href={item.href}>{item.label}</Link>)}</nav>
         </details>
       </header>
