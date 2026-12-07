@@ -12,7 +12,7 @@ function Link(props: ComponentProps<typeof NextLink>) {
   return <NextLink {...props} className={`${props.className ?? ""} roam-press${pressed ? " is-pressed" : ""}`} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0 || typeof props.href !== "string") return; event.preventDefault(); if (timer.current !== null) return; const href = props.href; setPressed(true); timer.current = setTimeout(() => { timer.current = null; setPressed(false); router.push(href); }, 150); }} />;
 }
 import "./mobile-home.css";
-import { navigation as n } from "../config/navigation";
+import { navigation as n, globalMenu } from "../config/navigation";
 
 function DesktopHome() {
   return (
@@ -69,7 +69,7 @@ function MobileHome() {
         .mobile-v3-menu {position:absolute;left:89%;top:2%;width:11%;height:12%;z-index:5;}
         .mobile-v3-menu summary {display:block;width:100%;height:100%;cursor:pointer;list-style:none;}
         .mobile-v3-menu summary::-webkit-details-marker {display:none;}
-        .mobile-v3-menu nav {position:absolute;right:0;top:100%;width:min(78vw,320px);background:#21170e;color:#fff0d9;padding:12px;line-height:1.4;border:1px solid #a68b65;}
+        .mobile-v3-menu nav {position:absolute;right:0;top:100%;width:min(78vw,320px);max-height:70dvh;overflow-y:auto;background:#21170e;color:#fff0d9;padding:12px;line-height:1.4;border:1px solid #a68b65;}
         .mobile-v3-menu nav a {color:inherit;padding:10px;text-decoration:none;}
         .mobile-v3-primary {position:relative;z-index:1;}
         .mobile-v3-primary a {position:relative;}
@@ -88,7 +88,7 @@ function MobileHome() {
         <Link className="mobile-v3-hot" style={{left:"78%",top:"2%",width:"11%",height:"12%"}} href={n.me.href} aria-label="Account" />
         <details className="mobile-v3-menu">
           <summary aria-label="Toggle navigation menu" />
-          <nav aria-label="Site navigation">{Object.values(n).map(item => <Link key={item.id} href={item.href}>{item.label}</Link>)}</nav>
+          <nav aria-label="Site navigation">{globalMenu.map(item => <Link key={item.id} href={item.href}>{item.label}</Link>)}</nav>
         </details>
       </header>
       <nav className="mobile-v3-primary" aria-label="Adventure tools">
