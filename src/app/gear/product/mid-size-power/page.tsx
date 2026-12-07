@@ -129,12 +129,12 @@ export default function MidSizePowerPage() {
         <nav className={styles.nav}>
 
 
-          <Link href="/explore">
+          <Link href="/adventure/create">
             EXPLORE
           </Link>
 
 
-          <Link href="/plan">
+          <Link href="/adventure/create">
             PLAN
           </Link>
 
@@ -147,27 +147,27 @@ export default function MidSizePowerPage() {
           </Link>
 
 
-          <Link href="/prepare">
+          <Link href="/gear-room">
             PREPARE
           </Link>
 
 
-          <Link href="/safety">
+          <Link href="/field-library">
             SAFETY
           </Link>
 
 
-          <Link href="/learn">
+          <Link href="/field-library">
             LEARN
           </Link>
 
 
-          <Link href="/journal">
+          <Link href="/story-studio">
             JOURNAL
           </Link>
 
 
-          <Link href="/stories">
+          <Link href="/story-studio">
             STORIES
           </Link>
 
