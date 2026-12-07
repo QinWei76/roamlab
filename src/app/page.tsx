@@ -57,8 +57,7 @@ const asset = "/roamlab-mobile-v3-assets/";
 const primary = [["create-explorer", n.createExplorer], ["build-adventure", n.buildAdventure], ["explore-together", n.exploreTogether]] as const;
 const tabs = [["nav-home", n.home], ["nav-adventures", n.myAdventures], ["nav-gear", n.gearLab], ["nav-stories", n.myStories], ["nav-me", n.me]] as const;
 function MobileHome() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useDismissMenu<HTMLDivElement>(() => setMenuOpen(false));
+  const menuRef = useDismissMenu<HTMLDetailsElement>(el => { el.open = false; });
   return (
     <main className="mobile-v3">
       <style>{`
@@ -92,9 +91,9 @@ function MobileHome() {
       <header className="mobile-v3-hero">
         <img src={asset+"hero.webp"} width={873} height={784} alt="RoamLab DigiReal Adventure — Create Your Own Adventure. From Imagination to Reality." fetchPriority="high" />
         <Link className="mobile-v3-hot" style={{left:"78%",top:"2%",width:"11%",height:"12%"}} href={n.me.href} aria-label="Account" />
-        <details ref={menuRef as any} className="mobile-v3-menu">
+        <details ref={menuRef} className="mobile-v3-menu">
           <summary aria-label="Toggle navigation menu" />
-          <nav aria-label="Site navigation" onClick={() => window.setTimeout(() => { if (menuRef.current) (menuRef.current as any).open = false; }, 150)}>{globalMenu.map(item => <Link key={item.id} href={item.href}>{item.label}</Link>)}</nav>
+          <nav aria-label="Site navigation" onClick={() => window.setTimeout(() => { if (menuRef.current) menuRef.current.open = false; }, 150)}>{globalMenu.map(item => <Link key={item.id} href={item.href}>{item.label}</Link>)}</nav>
         </details>
       </header>
       <nav className="mobile-v3-primary" aria-label="Adventure tools">
