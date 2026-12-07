@@ -1,0 +1,2 @@
+import { PageShell, Placeholder, InteractiveButton } from "../../components/shared/RoamShell";
+export default function Page() { return <PageShell title="Bring It to Life"><Placeholder description="Complete a virtual expedition and review its debrief before creating a real-world plan. Reality transition tools are coming soon." backHref="/" /><div style={{display:"grid",gap:12,marginTop:24}}><InteractiveButton href="/my-adventures">My Adventures</InteractiveButton><InteractiveButton href="/my-real-trips">My Real Trips</InteractiveButton></div></PageShell>; }
