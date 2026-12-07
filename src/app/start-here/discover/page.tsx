@@ -218,7 +218,7 @@ export default function WildDiscoveryPage() {
         <div className="discoverHeaderRight">
           <span>WILD DISCOVERY</span>
 
-          <Link href="/wild-plan">
+          <Link href="/adventure/create">
             YOUR WILD PLAN
           </Link>
         </div>
