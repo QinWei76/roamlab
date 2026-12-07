@@ -23,11 +23,11 @@ export default function Footer() {
           <div className="footerColumn">
             <h3>EXPLORE</h3>
 
-            <Link href="/start-here">Start Here</Link>
+            <Link href="/explorer/create">Create Your Explorer</Link>
 
-            <Link href="/gear-builder">Gear Builder</Link>
+            <Link href="/gear-room">Gear Room</Link>
 
-            <Link href="/gear/sleeping">Gear Lab</Link>
+            <Link href="/gear-room">Gear Lab</Link>
           </div>
 
           {/* SYSTEMS */}
