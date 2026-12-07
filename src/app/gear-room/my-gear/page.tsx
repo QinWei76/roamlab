@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
-import { navigation as n } from "../../../config/navigation";
+import { navigation as n, globalMenu } from "../../../config/navigation";
 
 export default function MyGearPage() {
   const router = useRouter();
@@ -38,7 +38,7 @@ export default function MyGearPage() {
         <Link className={`my-gear-hot my-gear-extra-feedback${pressed === "/gear-room/my-gear/field-manual" ? " is-pressed" : ""}`} style={{left:"0%",top:"40%",width:"25%",height:"9%"}} href="/gear-room/my-gear/field-manual" onClick={(event) => feedback(event, "/gear-room/my-gear/field-manual")} aria-label="My Field Manual"><span className="my-gear-manual-label">My Field Manual</span></Link>
         <details className="my-gear-menu">
           <summary className="my-gear-extra-feedback" aria-label="Toggle navigation menu"/>
-          <nav aria-label="Site navigation"><Link className={`my-gear-extra-feedback${pressed === "/gear-room" ? " is-pressed" : ""}`} href="/gear-room" onClick={(event) => feedback(event, "/gear-room")}>Gear Room</Link>{Object.values(n).map(item => <Link className={`my-gear-extra-feedback${pressed === item.href ? " is-pressed" : ""}`} key={item.id} href={item.href} onClick={(event) => feedback(event, item.href)}>{item.label}</Link>)}</nav>
+          <nav aria-label="Site navigation">{globalMenu.map(item => <Link className={`my-gear-extra-feedback${pressed === item.href ? " is-pressed" : ""}`} key={item.id} href={item.href} onClick={(event) => feedback(event, item.href)}>{item.label}</Link>)}</nav>
         </details>
       </div>
     </main>
