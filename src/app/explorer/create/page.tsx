@@ -40,7 +40,7 @@ export default function CreateExplorer(){
  const update=(patch:Partial<Explorer>)=>{setE(v=>({...v,...patch}));setSaved(false)};
  const save=()=>{const data={...e,id:e.id||`explorer-${Date.now()}`};localStorage.setItem(KEY,JSON.stringify(data));setE(data);setSaved(true)};
  return <main className="ex-page"><div className="ex-shell">
- <header className="ex-header"><Link href="/digireal-preview">← DigiReal</Link><span>ROAMLAB · EXPLORER STUDIO</span></header>
+ <header className="ex-header"><Link href="/">← Home</Link><span>ROAMLAB · EXPLORER STUDIO</span></header>
  <div className="ex-heading"><p>CREATE YOUR EXPLORER</p><h1>Make your own legend.</h1><p>One explorer. Every adventure. Unmistakably yours.</p></div>
  <div className="ex-preview"><div className="ex-sun"/><div className="ex-mountains"/>{ready&&<ExplorerFigure e={e}/>}<span className="ex-preview-label">LIVE CHARACTER PREVIEW</span></div>
  <div className="ex-controls"><nav className="ex-tabs" aria-label="Explorer customization">{(["look","outfit","gear","details"] as const).map(t=><button type="button" key={t} aria-pressed={tab===t} className={tab===t?"active":""} onClick={()=>setTab(t)}>{t}</button>)}</nav>
