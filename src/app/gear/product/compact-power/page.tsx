@@ -89,7 +89,7 @@ export default function CompactPowerPage() {
         </nav>
 
         <div className={styles.headerActions}>
-          <Link href="/signin" className={styles.signIn}>
+          <Link href="/me" className={styles.signIn}>
             SIGN IN
           </Link>
 
