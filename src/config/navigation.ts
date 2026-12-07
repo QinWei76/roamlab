@@ -28,15 +28,15 @@ export const navigation = {
   "bringToLife": {
     "id": "bringToLife",
     "label": "Bring It to Life",
-    "href": "/ways-in",
-    "description": "Plan a real outdoor adventure",
+    "href": "/reality-transition",
+    "description": "Continue from a virtual expedition to a real adventure",
     "status": "existing",
     "requiresAuth": false
   },
   "shareStory": {
     "id": "shareStory",
     "label": "Share Your Story",
-    "href": "/journal",
+    "href": "/story-studio",
     "description": "Create photos, posts and travel stories",
     "status": "existing",
     "requiresAuth": false
