@@ -278,7 +278,7 @@ export default function CrewPage() {
           </div>
 
           <Link
-            href="/signin"
+            href="/me"
             className="crew-signin"
           >
             SIGN IN
