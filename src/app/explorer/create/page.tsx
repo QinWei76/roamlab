@@ -10,7 +10,7 @@ const initial:Explorer={base:"original-male",id:"",name:"My Explorer",body:"clas
 function Swatches({values,value,onChange}:{values:string[];value:string;onChange:(v:string)=>void}){return <div className="ex-swatches">{values.map(c=><button type="button" key={c} title={c} aria-label={c} aria-pressed={value===c} onClick={()=>onChange(c)} style={{background:c}} className={value===c?"selected":""}/>)}</div>}
 function ExplorerFigure({e}:{e:Explorer}){
  const h=e.body==="compact"?0.93:e.body==="tall"?1.08:1;
- return <svg className="ex-figure" viewBox="0 0 260 340" role="img" aria-label={e.name+" explorer preview"}>
+ return <svg className="ex-figure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 340" role="img" aria-label={e.name+" explorer preview"}>
  <ellipse cx="130" cy="316" rx="76" ry="11" fill="#1e170f" opacity=".28"/>
  <g transform={`translate(130 290) scale(1 ${h}) translate(-130 -290)`}>
  <path d="M92 213 L88 289 Q91 299 110 299 L125 299 L130 244 L137 299 L156 299 Q173 296 169 287 L166 213Z" fill={e.pants} stroke="#302d27" strokeWidth="4"/>
@@ -34,15 +34,15 @@ function ExplorerFigure({e}:{e:Explorer}){
  </g></svg>;
 }
 export default function CreateExplorer(){
- const [e,setE]=useState<Explorer>(initial),[ready,setReady]=useState(false),[saved,setSaved]=useState(false);
+ const [e,setE]=useState<Explorer>(initial),[saved,setSaved]=useState(false);
  const [tab,setTab]=useState<"look"|"outfit"|"gear"|"details">("look");
- useEffect(()=>{try{const raw=localStorage.getItem(KEY);if(raw){setE({...initial,...JSON.parse(raw)})}}catch{}setReady(true)},[]);
+ useEffect(()=>{try{const raw=localStorage.getItem(KEY);if(raw){setE({...initial,...JSON.parse(raw)})}}catch{}},[]);
  const update=(patch:Partial<Explorer>)=>{setE(v=>({...v,...patch}));setSaved(false)};
  const save=()=>{const data={...e,id:e.id||`explorer-${Date.now()}`};localStorage.setItem(KEY,JSON.stringify(data));setE(data);setSaved(true)};
  return <main className="ex-page"><div className="ex-shell">
  <header className="ex-header"><Link href="/">← Home</Link><span>ROAMLAB · EXPLORER STUDIO</span></header>
  <div className="ex-heading"><p>CREATE YOUR EXPLORER</p><h1>Make your own legend.</h1><p>One explorer. Every adventure. Unmistakably yours.</p></div>
- <div className="ex-preview"><div className="ex-sun"/><div className="ex-mountains"/>{ready&&<ExplorerFigure e={e}/>}<span className="ex-preview-label">LIVE CHARACTER PREVIEW</span></div>
+ <div className="ex-preview"><div className="ex-sun"/><div className="ex-mountains"/><ExplorerFigure e={e}/><span className="ex-preview-label">LIVE CHARACTER PREVIEW</span></div>
  <div className="ex-controls"><nav className="ex-tabs" aria-label="Explorer customization">{(["look","outfit","gear","details"] as const).map(t=><button type="button" key={t} aria-pressed={tab===t} className={tab===t?"active":""} onClick={()=>setTab(t)}>{t}</button>)}</nav>
  {tab==="look"&&<><label className="ex-label">Explorer Base</label><div className="ex-options">{([{id:"original-male",label:"Original Male"},{id:"original-female",label:"Original Female"}] as const).map(v=><button key={v.id} className={e.base===v.id?"active":""} onClick={()=>update({base:v.id})}>{v.label}</button>)}</div><label className="ex-label">Body Type</label><div className="ex-options">{(["compact","classic","tall"] as const).map(v=><button key={v} className={e.body===v?"active":""} onClick={()=>update({body:v})}>{v}</button>)}</div>
  <label className="ex-label">Skin Tone</label><Swatches values={colors.skin} value={e.skin} onChange={skin=>update({skin})}/>
