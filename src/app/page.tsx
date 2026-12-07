@@ -70,33 +70,32 @@ function MobileHome() {
         .mobile-v3-tabs {display:grid;grid-template-columns:190fr 174fr 176fr 174fr 159fr;padding-bottom:env(safe-area-inset-bottom);}
         .mobile-v3-hot {position:absolute;display:block;z-index:2;}
         .mobile-v3-menu {position:absolute;left:89%;top:2%;width:11%;height:12%;z-index:5;}
-        .mobile-v3-menu > button[aria-expanded] {position:relative;background:transparent;border:0;padding:0;display:block;width:100%;height:100%;cursor:pointer;list-style:none;}
-        .mobile-v3-menu[data-open="true"] {z-index:100 !important;}
+        .mobile-v3-menu summary {position:relative;display:block;width:100%;height:100%;cursor:pointer;list-style:none;}
+        .mobile-v3-menu[open] {z-index:100 !important;}
         .mobile-v3-menu .roam-menu-dismiss {position:fixed;inset:0;width:100vw;height:100dvh;background:transparent;border:0;padding:0;z-index:0;cursor:default;}
-        .mobile-v3-menu[data-open="true"] > button[aria-expanded],.mobile-v3-menu[data-open="true"] nav {z-index:1;}
-        .mobile-v3-menu > button[aria-expanded]::-webkit-details-marker {display:none;}
+        .mobile-v3-menu[open] summary,.mobile-v3-menu[open] nav {z-index:1;}
+        .mobile-v3-menu summary::-webkit-details-marker {display:none;}
         .mobile-v3-menu nav {position:absolute;right:0;top:100%;width:min(78vw,320px);max-height:70dvh;overflow-y:auto;background:#21170e;color:#fff0d9;padding:12px;line-height:1.4;border:1px solid #a68b65;}
         .mobile-v3-menu nav a {color:inherit;padding:10px;text-decoration:none;}
         .mobile-v3-primary {position:relative;z-index:1;}
         .mobile-v3-primary a {position:relative;}
         .mobile-v3-hero {z-index:3;}
         .mobile-v3 a:focus-visible {outline:2px solid white;outline-offset:-3px;}
-        .mobile-v3-tabs a,.mobile-v3-menu nav a,.mobile-v3-menu > button[aria-expanded] {position:relative;}
+        .mobile-v3-tabs a,.mobile-v3-menu nav a,.mobile-v3-menu summary {position:relative;}
         .mobile-v3-hot {z-index:4;pointer-events:auto;}
         .mobile-v3-hero > img,.mobile-v3-band > img {pointer-events:none;}
-        .mobile-v3-menu > button[aria-expanded] {touch-action:manipulation;}
-        .roam-press,.mobile-v3-menu > button[aria-expanded] { -webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;}
-        .roam-press::after,.mobile-v3-menu > button[aria-expanded]::after {content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,rgba(255,169,72,.48),rgba(255,169,72,0) 75%);opacity:0;}
-        .roam-press:active::after,.roam-press.is-pressed::after,.mobile-v3-menu > button[aria-expanded]:active::after,.mobile-v3-menu[data-open="true"] > button[aria-expanded]::after {opacity:1;}
+        .mobile-v3-menu summary {touch-action:manipulation;}
+        .roam-press,.mobile-v3-menu summary { -webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;}
+        .roam-press::after,.mobile-v3-menu summary::after {content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,rgba(255,169,72,.48),rgba(255,169,72,0) 75%);opacity:0;}
+        .roam-press:active::after,.roam-press.is-pressed::after,.mobile-v3-menu summary:active::after,.mobile-v3-menu[open] summary::after {opacity:1;}
       `}</style>
       <header className="mobile-v3-hero">
         <img src={asset+"hero.webp"} width={873} height={784} alt="RoamLab DigiReal Adventure — Create Your Own Adventure. From Imagination to Reality." fetchPriority="high" />
         <Link className="mobile-v3-hot" style={{left:"78%",top:"2%",width:"11%",height:"12%"}} href={n.me.href} aria-label="Account" />
-        <div ref={menuRef} className="mobile-v3-menu" data-open={menuOpen}>
-          <button type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation menu"  />
-          {menuOpen && <button type="button" aria-label="Close menu" className="roam-menu-dismiss" onClick={() => setMenuOpen(false)} />}
-          {menuOpen && <nav aria-label="Site navigation" onClick={() => window.setTimeout(() => setMenuOpen(false), 150)}>{globalMenu.map(item => <Link key={item.id} href={item.href}>{item.label}</Link>)}</nav>}
-        </div>
+        <details ref={menuRef as any} className="mobile-v3-menu">
+          <summary aria-label="Toggle navigation menu" />
+          <nav aria-label="Site navigation" onClick={() => window.setTimeout(() => { if (menuRef.current) (menuRef.current as any).open = false; }, 150)}>{globalMenu.map(item => <Link key={item.id} href={item.href}>{item.label}</Link>)}</nav>
+        </details>
       </header>
       <nav className="mobile-v3-primary" aria-label="Adventure tools">
         {primary.map(([file,item]) => <Link key={file} href={item.href}><img src={asset+file+".webp"} alt={item.label}/></Link>)}
