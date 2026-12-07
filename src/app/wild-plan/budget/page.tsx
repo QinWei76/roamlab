@@ -154,14 +154,14 @@ export default function WildBudgetPage() {
 
         <nav className="site-nav">
           <Link href="/adventure/create">EXPLORE</Link>
-          <Link href="/wild-plan">PLAN</Link>
+          <Link href="/adventure/create">PLAN</Link>
           <Link href="/gear-room">PREPARE</Link>
           <Link href="/field-library">SAFETY</Link>
           <Link href="/field-library">LEARN</Link>
           <Link href="/story-studio">JOURNAL</Link>
           <Link href="/story-studio">STORIES</Link>
           <Link href="/me/passport">BADGES</Link>
-          <Link href="/signin">SIGN IN</Link>
+          <Link href="/me">ME</Link>
 
           <Link
             href="/ways-in"
