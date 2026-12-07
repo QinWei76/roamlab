@@ -7,8 +7,7 @@ import { navigation as n, globalMenu } from "../../config/navigation";
 import { useDismissMenu } from "../../components/shared/useDismissMenu";
 
 export default function GearRoomPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useDismissMenu<HTMLDivElement>(() => setMenuOpen(false));
+  const menuRef = useDismissMenu<HTMLDetailsElement>(el => { el.open = false; });
   const router = useRouter();
   const [pressed, setPressed] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -46,9 +45,9 @@ export default function GearRoomPage() {
         <Link className={`gear-room-hot gear-room-extra-feedback${pressed === n.home.href ? " is-pressed" : ""}`} style={{left:"3%",top:"1%",width:"35%",height:"9%"}} href={n.home.href} onClick={(event) => feedback(event, n.home.href)} aria-label="Home"/>
         <Link className={`gear-room-hot gear-room-extra-feedback${pressed === n.me.href ? " is-pressed" : ""}`} style={{left:"74%",top:"2%",width:"13%",height:"8%"}} href={n.me.href} onClick={(event) => feedback(event, n.me.href)} aria-label="Account"/>
         <Link className={`gear-room-hot gear-room-feedback${pressed === "/gear-room/my-gear" ? " is-pressed" : ""}`} style={{left:"4.6%",top:"48.1%",width:"91.1%",height:"9.8%"}} href="/gear-room/my-gear" onClick={(event) => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return; event.preventDefault(); if (timer.current !== null) return; setPressed("/gear-room/my-gear"); timer.current = setTimeout(() => { timer.current = null; setPressed(null); router.push("/gear-room/my-gear"); }, 150); }} aria-label="My Gear"/>
-        <details ref={menuRef as any} className="gear-room-menu">
+        <details ref={menuRef} className="gear-room-menu">
           <summary aria-label="Toggle navigation menu" />
-          <nav aria-label="Site navigation" onClick={() => window.setTimeout(() => { if (menuRef.current) (menuRef.current as any).open = false; }, 150)}>{globalMenu.map(item => <Link className={`gear-room-extra-feedback${pressed === item.href ? " is-pressed" : ""}`} key={item.id} href={item.href} onClick={(event) => feedback(event, item.href)}>{item.label}</Link>)}</nav>
+          <nav aria-label="Site navigation" onClick={() => window.setTimeout(() => { if (menuRef.current) menuRef.current.open = false; }, 150)}>{globalMenu.map(item => <Link className={`gear-room-extra-feedback${pressed === item.href ? " is-pressed" : ""}`} key={item.id} href={item.href} onClick={(event) => feedback(event, item.href)}>{item.label}</Link>)}</nav>
         </details>
       </div>
     </main>
