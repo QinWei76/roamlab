@@ -12,7 +12,9 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "@google/model-viewer": "4.2.0",
-    "three": "0.182.0"
+    "three": "0.182.0",
+    "@supabase/supabase-js": "^2.89.0",
+    "@supabase/ssr": "^0.8.0"
   },
   "devDependencies": {
     "typescript": "^5",
