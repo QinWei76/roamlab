@@ -29,6 +29,6 @@ export default function ProfileForm({profile,email,joined,userId}:{profile:Profi
  <label>Member Since<input style={fieldStyle} value={joined} readOnly/></label>
  <InteractiveButton onClick={save} disabled={busy}>{busy?"Saving…":"Save Profile"}</InteractiveButton>
  {message&&<p role={failed?"alert":"status"}>{message}</p>}
- <InteractiveButton href="/me">Go back</InteractiveButton>
+ <InteractiveButton onClick={()=>window.location.assign("/me")}>Go back</InteractiveButton>
  </section>;
 }
