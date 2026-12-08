@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { createClient } from "../../../lib/supabase/client";
 import "./explorer.css";
 
 type Explorer = { base:"original-male"|"original-female"; id:string; name:string; body:"compact"|"classic"|"tall"; skin:string; hairStyle:"short"|"swept"|"curly"|"long"; hairColor:string; beard:"none"|"stubble"|"mustache"|"goatee"|"short"|"full"; beardColor:string; jacket:string; pants:string; pack:string };
-const KEY="roamlab-digireal-explorer-v1";
+
 const colors={skin:["#F1C7A4","#DDA47E","#B97855","#875238","#543628"],hair:["#28211F","#503629","#8F593A","#D9B66E","#B95D35","#B8B9BB","#EEE9DF","#6B8DAA"],jacket:["#C87836","#5B785E","#5C7189","#A65B4A","#D1B98D"],pants:["#4C5148","#5B493D","#697282","#B49B7A"],pack:["#61745C","#B47B45","#4E6575","#8C554B"]};
 const initial:Explorer={base:"original-male",id:"",name:"My Explorer",body:"classic",skin:colors.skin[1],hairStyle:"swept",hairColor:colors.hair[1],beard:"none",beardColor:colors.hair[1],jacket:colors.jacket[0],pants:colors.pants[0],pack:colors.pack[0]};
 function Swatches({values,value,onChange}:{values:string[];value:string;onChange:(v:string)=>void}){return <div className="ex-swatches">{values.map(c=><button type="button" key={c} title={c} aria-label={c} aria-pressed={value===c} onClick={()=>onChange(c)} style={{background:c}} className={value===c?"selected":""}/>)}</div>}
@@ -36,9 +37,25 @@ function ExplorerFigure({e}:{e:Explorer}){
 export default function CreateExplorer(){
  const [e,setE]=useState<Explorer>(initial),[saved,setSaved]=useState(false);
  const [tab,setTab]=useState<"look"|"outfit"|"gear"|"details">("look");
- useEffect(()=>{try{const raw=localStorage.getItem(KEY);if(raw){setE({...initial,...JSON.parse(raw)})}}catch{}},[]);
- const update=(patch:Partial<Explorer>)=>{setE(v=>({...v,...patch}));setSaved(false)};
- const save=()=>{const data={...e,id:e.id||`explorer-${Date.now()}`};localStorage.setItem(KEY,JSON.stringify(data));setE(data);setSaved(true)};
+ const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[needsLogin,setNeedsLogin]=useState(false);
+ useEffect(()=>{setE(initial)},[]);
+ const update=(patch:Partial<Explorer>)=>{if(busy)return;setE(v=>({...v,...patch}));setSaved(false)};
+ const save=async()=>{
+ if(busy)return;
+ setBusy(true);setSaved(false);setMessage("");setNeedsLogin(false);
+ try{
+ const client=createClient();
+ const {data:{user},error:authError}=await client.auth.getUser();
+ if(authError||!user){setNeedsLogin(true);setMessage("Sign in to save your explorer.");return;}
+ const name=e.name.trim();
+ if(!name){setMessage("Please enter an explorer name.");return;}
+ const row={user_id:user.id,name,base_model:e.base,appearance:{body:e.body,skin:e.skin,hairStyle:e.hairStyle,hairColor:e.hairColor,beard:e.beard,beardColor:e.beardColor},outfit:{jacket:e.jacket,pants:e.pants},equipment:{pack:e.pack}};
+ const query=e.id?client.from("explorers").update(row).eq("id",e.id).eq("user_id",user.id):client.from("explorers").insert(row);
+ const {data,error}=await query.select("id").single();
+ if(error||!data)throw error??new Error("Explorer not saved");
+ setE(v=>({...v,id:data.id}));setSaved(true);
+ }catch{setMessage("Unable to save your explorer. Please try again.");}finally{setBusy(false);}
+ };
  return <main className="ex-page"><div className="ex-shell">
  <header className="ex-header"><Link href="/">← Home</Link><span>ROAMLAB · EXPLORER STUDIO</span></header>
  <div className="ex-heading"><p>CREATE YOUR EXPLORER</p><h1>Make your own legend.</h1><p>One explorer. Every adventure. Unmistakably yours.</p></div>
@@ -57,8 +74,9 @@ export default function CreateExplorer(){
  {tab==="gear"&&<><label className="ex-label">Backpack</label><Swatches values={colors.pack} value={e.pack} onChange={pack=>update({pack})}/>
  </>}
  {tab==="details"&&<><label className="ex-label" htmlFor="explorer-name">Explorer Name</label><input id="explorer-name" maxLength={28} value={e.name} onChange={event=>update({name:event.target.value})}/></>}
- <button className="ex-save" onClick={save}>Save My Explorer</button>
- {saved&&<div className="ex-success" role="status">✓ Explorer saved on this device. <Link href="/adventure/create">Build Your Adventure →</Link></div>}
+ <button className="ex-save" disabled={busy} onClick={save}>{busy?"Saving…":"Save My Explorer"}</button>
+ {message&&<p role="status">{message} {needsLogin&&<Link href="/login">Sign in</Link>}</p>}
+ {saved&&<div className="ex-success" role="status">✓ Explorer saved to your account. <Link href="/adventure/create">Build Your Adventure →</Link></div>}
  <p className="ex-note">First interactive prototype: layered vector character. Character art is still a functional placeholder. Male and female base selection is stored, but the approved character artwork is not yet integrated.</p>
  </div></div></main>;
 }
