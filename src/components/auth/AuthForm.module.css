@@ -1,0 +1,16 @@
+.scene{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:28px 18px;box-sizing:border-box;color:#f3e5ce;background:radial-gradient(ellipse at 50% 35%,#78543855,transparent 70%),repeating-linear-gradient(92deg,#2c2019 0px,#38271d 5px,#302219 12px,#2a1e18 35px);font-family:Georgia,serif}
+.logo{color:#f3e5ce;text-decoration:none;font:bold 26px Arial,sans-serif;letter-spacing:.12em}
+.paper{box-sizing:border-box;width:min(100%,460px);padding:clamp(24px,5vw,42px);background:linear-gradient(120deg,#f1e4cb,#d9c39d);color:#38271c;border:1px solid #b79b70;border-radius:3px;box-shadow:0 15px 45px #0008}
+.paper h1{font-size:clamp(25px,5vw,34px);line-height:1.15;margin:12px 0}
+.paper p{line-height:1.5;margin:12px 0}
+.kicker{font:700 10px Arial,sans-serif;letter-spacing:.15em}
+.form{display:grid;gap:16px;margin:24px 0}
+.form label{display:grid;gap:7px;font:600 13px Arial,sans-serif}
+.form input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #9a805e;background:#fff9ed;color:#302219;border-radius:3px;font:16px Arial,sans-serif}
+.form button{padding:14px;background:#a85324;color:white;border:1px solid #773817;border-radius:3px;font:700 13px Arial,sans-serif;letter-spacing:.09em;cursor:pointer;transition:transform .15s,background .15s}
+.form button:active{transform:scale(.98);background:#82401d}
+.form button:disabled{opacity:.65;cursor:wait}
+.paper a{color:#783b1d;text-decoration:underline;text-underline-offset:3px}
+.guest{display:block;margin-top:22px;text-align:center}
+.error{color:#922d20}.message{color:#315a34}
+.scene footer{font:10px Arial,sans-serif;letter-spacing:.13em;text-align:center;line-height:1.6}
