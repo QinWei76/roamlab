@@ -12,6 +12,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [password,setPassword] = useState("");
   const [busy,setBusy] = useState(false);
   const [pending,setPending] = useState(false);
+  const [signedIn,setSignedIn] = useState(false);
   const [message,setMessage] = useState("");
   const [error,setError] = useState(false);
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -22,7 +23,10 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
         ? await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+"/auth/callback"}})
         : await client.auth.signInWithPassword({email,password});
       if(result.error) throw result.error;
-      if(result.data.session) { router.replace("/me"); router.refresh(); }
+      if(result.data.session) {
+        setSignedIn(true); setPassword("");
+        window.setTimeout(() => window.location.assign("/me"), 800);
+      }
       else if(signup) { setPending(true); setPassword(""); }
       else throw new Error("Unable to start a session.");
     } catch(e) { setError(true); setMessage(e instanceof Error ? e.message : "Unable to connect. Please try again."); }
@@ -32,7 +36,11 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
     <Link className={styles.logo} href="/">ROAMLAB</Link>
     <section className={styles.paper}>
       <p className={styles.kicker}>YOUR ADVENTURE STARTS HERE</p>
-      {pending ? <div role="status" aria-live="polite">
+      {signedIn ? <div role="status" aria-live="polite">
+        <h1>Welcome, Explorer!</h1>
+        <p>You are signed in. Opening your personal space…</p>
+        <div className={styles.form}><button type="button" onClick={()=>window.location.assign("/me")}>CONTINUE TO ME</button></div>
+      </div> : pending ? <div role="status" aria-live="polite">
         <h1>Check Your Email</h1>
         <p>Your registration request has been received. Check your inbox at <strong style={{overflowWrap:"anywhere"}}>{email}</strong> for a confirmation link.</p>
         <p>If you cannot find it, check your spam folder. If you already have an account, sign in instead.</p>
