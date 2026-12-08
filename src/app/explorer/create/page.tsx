@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "../../../lib/supabase/client";
 import "./explorer.css";
@@ -8,6 +8,11 @@ type Explorer = { base:"original-male"|"original-female"; id:string; name:string
 
 const colors={skin:["#F1C7A4","#DDA47E","#B97855","#875238","#543628"],hair:["#28211F","#503629","#8F593A","#D9B66E","#B95D35","#B8B9BB","#EEE9DF","#6B8DAA"],jacket:["#C87836","#5B785E","#5C7189","#A65B4A","#D1B98D"],pants:["#4C5148","#5B493D","#697282","#B49B7A"],pack:["#61745C","#B47B45","#4E6575","#8C554B"]};
 const initial:Explorer={base:"original-male",id:"",name:"My Explorer",body:"classic",skin:colors.skin[1],hairStyle:"swept",hairColor:colors.hair[1],beard:"none",beardColor:colors.hair[1],jacket:colors.jacket[0],pants:colors.pants[0],pack:colors.pack[0]};
+type ExplorerRow={id:string;name:string;base_model:Explorer["base"];appearance:Partial<Explorer>|null;outfit:Partial<Explorer>|null;equipment:Partial<Explorer>|null;updated_at:string;is_active:boolean};
+function fromRow(row:ExplorerRow):Explorer {
+ const a=row.appearance??{},o=row.outfit??{},g=row.equipment??{};
+ return {...initial,id:row.id,name:row.name,base:row.base_model,body:a.body??initial.body,skin:a.skin??initial.skin,hairStyle:a.hairStyle??initial.hairStyle,hairColor:a.hairColor??initial.hairColor,beard:a.beard??initial.beard,beardColor:a.beardColor??initial.beardColor,jacket:o.jacket??initial.jacket,pants:o.pants??initial.pants,pack:g.pack??initial.pack};
+}
 function Swatches({values,value,onChange}:{values:string[];value:string;onChange:(v:string)=>void}){return <div className="ex-swatches">{values.map(c=><button type="button" key={c} title={c} aria-label={c} aria-pressed={value===c} onClick={()=>onChange(c)} style={{background:c}} className={value===c?"selected":""}/>)}</div>}
 function ExplorerFigure({e}:{e:Explorer}){
  const h=e.body==="compact"?0.93:e.body==="tall"?1.08:1;
@@ -38,6 +43,11 @@ export default function CreateExplorer(){
  const [e,setE]=useState<Explorer>(initial),[saved,setSaved]=useState(false);
  const [tab,setTab]=useState<"look"|"outfit"|"gear"|"details">("look");
  const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[needsLogin,setNeedsLogin]=useState(false);
+ const [rows,setRows]=useState<ExplorerRow[]>([]);
+ const [listState,setListState]=useState<"loading"|"ready"|"error">("loading");
+ const [dirty,setDirty]=useState(false);
+ const owner=useRef<string|null>(null);
+ const loaded=useRef(false);
  const [identity,setIdentity]=useState<{name:string; signedIn:boolean}|null>(null);
  useEffect(()=>{
  let alive=true;
@@ -48,36 +58,53 @@ export default function CreateExplorer(){
  try{
  const {data:{user},error}=await client.auth.getUser();
  if(!alive||current!==version)return;
- if(error||!user){setIdentity({name:"Guest Explorer",signedIn:false});return;}
+ if(error||!user){owner.current=null;loaded.current=false;setRows([]);setListState("ready");setIdentity({name:"Guest Explorer",signedIn:false});return;}
+ if(owner.current!==user.id){owner.current=user.id;loaded.current=false;setRows([]);setE(initial);setDirty(false);setSaved(false);setListState("loading");}
  const {data:profile}=await client.from("profiles").select("display_name").eq("id",user.id).maybeSingle();
- if(alive&&current===version)setIdentity({name:profile?.display_name?.trim()||"Explorer",signedIn:true});
+ if(!alive||current!==version)return;
+ setIdentity({name:profile?.display_name?.trim()||"Explorer",signedIn:true});
+ const {data,error:listError}=await client.from("explorers").select("id,name,base_model,appearance,outfit,equipment,updated_at,is_active").eq("user_id",user.id).order("updated_at",{ascending:false});
+ if(!alive||current!==version)return;
+ if(listError){setListState("error");return;}
+ const items=(data??[]) as ExplorerRow[];
+ setRows(items);setListState("ready");
+ if(!loaded.current){loaded.current=true;const first=items.find(x=>x.is_active)??items[0];if(first)setE(fromRow(first));}
+
  }catch{if(alive&&current===version)setIdentity(null);}
  }
  void loadIdentity();
  const {data:{subscription}}=client.auth.onAuthStateChange((event)=>{
- if(event==="SIGNED_OUT"){version++;setIdentity({name:"Guest Explorer",signedIn:false});setE(initial);setSaved(false);}
+ if(event==="SIGNED_OUT"){version++;owner.current=null;loaded.current=false;setRows([]);setDirty(false);setListState("ready");setIdentity({name:"Guest Explorer",signedIn:false});setE(initial);setSaved(false);}
  else if(event==="SIGNED_IN")void setTimeout(()=>{if(alive)void loadIdentity()},0);
  });
  window.addEventListener("focus",loadIdentity);
  return()=>{alive=false;subscription.unsubscribe();window.removeEventListener("focus",loadIdentity);};
  },[]);
- const update=(patch:Partial<Explorer>)=>{if(busy)return;setE(v=>({...v,...patch}));setSaved(false)};
+ const update=(patch:Partial<Explorer>)=>{if(busy||listState==="loading")return;setDirty(true);setE(v=>({...v,...patch}));setSaved(false)};
  const save=async()=>{
- if(busy)return;
+ if(busy||listState!=="ready")return;
  setBusy(true);setSaved(false);setMessage("");setNeedsLogin(false);
  try{
  const client=createClient();
  const {data:{user},error:authError}=await client.auth.getUser();
  if(authError||!user){setNeedsLogin(true);setMessage("Sign in to save your explorer.");return;}
+ if(owner.current!==user.id){setMessage("Account changed. Reload the page before saving.");return;}
  const name=e.name.trim();
  if(!name){setMessage("Please enter an explorer name.");return;}
  const row={user_id:user.id,name,base_model:e.base,appearance:{body:e.body,skin:e.skin,hairStyle:e.hairStyle,hairColor:e.hairColor,beard:e.beard,beardColor:e.beardColor},outfit:{jacket:e.jacket,pants:e.pants},equipment:{pack:e.pack}};
  const query=e.id?client.from("explorers").update(row).eq("id",e.id).eq("user_id",user.id):client.from("explorers").insert(row);
- const {data,error}=await query.select("id").single();
+ const {data,error}=await query.select("id,name,base_model,appearance,outfit,equipment,updated_at,is_active").single();
  if(error||!data)throw error??new Error("Explorer not saved");
- setE(v=>({...v,id:data.id}));setSaved(true);
+ if(owner.current!==user.id)return;
+ const item=data as ExplorerRow;setRows(v=>[item,...v.filter(x=>x.id!==item.id)]);setE(fromRow(item));setDirty(false);setSaved(true);
  }catch{setMessage("Unable to save your explorer. Please try again.");}finally{setBusy(false);}
  };
+ function choose(id:string){
+ if(busy||listState!=="ready")return;
+ if(dirty&&!window.confirm("Discard unsaved changes?"))return;
+ const item=rows.find(x=>x.id===id);
+ setE(item?fromRow(item):{...initial});setDirty(false);setSaved(false);setMessage("");setTab("look");
+ }
  return <main className="ex-page"><div className="ex-shell">
  <header className="ex-header"><Link href="/">← Home</Link><span>ROAMLAB · EXPLORER STUDIO</span></header>
  <section aria-label="Current account" style={{display:"flex",alignItems:"center",gap:12,padding:"14px 0",borderBottom:"1px solid #70523a",marginBottom:16}}>
@@ -85,6 +112,16 @@ export default function CreateExplorer(){
  <div style={{flex:1,minWidth:0,overflowWrap:"anywhere"}}><small>{identity?.signedIn?"Welcome back":identity?"Welcome, explorer":"Account"}</small><div style={{fontWeight:600}}>{identity?.name??"Checking account…"}</div>{identity&&<small style={{color:identity.signedIn?"#a9c5a1":"#e9c69e"}}>{identity.signedIn?"Signed in":"Guest mode"}</small>}</div>
  <Link href={identity?.signedIn?"/me":"/login"} style={{border:"1px solid #a87950",borderRadius:6,padding:"10px 14px",color:"#e9c69e",textDecoration:"none",flexShrink:0}}>{identity?.signedIn?"ME":"Sign In"}</Link>
  </section>
+ {identity?.signedIn&&<section style={{padding:"12px 0",marginBottom:16,borderBottom:"1px solid #70523a"}}>
+ <label className="ex-label" htmlFor="saved-explorer">MY EXPLORERS</label>
+ {listState==="loading"?<p>Loading your explorers…</p>:listState==="error"?<p role="alert">Unable to load explorers. <button className="ex-link" onClick={()=>window.location.reload()}>Retry</button></p>:<>
+ <select id="saved-explorer" value={e.id} disabled={busy} onChange={event=>choose(event.target.value)} style={{width:"100%",padding:12,background:"#30271f",color:"#f5e8d3",border:"1px solid #a87950",borderRadius:6}}>
+ <option value="">New Explorer</option>{rows.map(item=><option key={item.id} value={item.id}>{item.name} · {item.id.slice(0,8)}{item.is_active?" · Active":""}</option>)}
+ </select>
+ <div className="ex-options" style={{marginTop:12}}><button disabled={busy} onClick={()=>choose("")}>+ New Explorer</button></div>
+ <p role="status">{e.id?"Editing saved explorer":"Creating new explorer"}{dirty?" · Unsaved changes":""}</p>
+ </>}
+ </section>}
  <div className="ex-heading"><p>CREATE YOUR EXPLORER</p><h1>Make your own legend.</h1><p>One explorer. Every adventure. Unmistakably yours.</p></div>
  <div className="ex-preview"><div className="ex-sun"/><div className="ex-mountains"/><ExplorerFigure e={e}/><span className="ex-preview-label">LIVE CHARACTER PREVIEW</span></div>
  <div className="ex-controls"><nav className="ex-tabs" aria-label="Explorer customization">{(["look","outfit","gear","details"] as const).map(t=><button type="button" key={t} aria-pressed={tab===t} className={tab===t?"active":""} onClick={()=>setTab(t)}>{t}</button>)}</nav>
@@ -101,7 +138,7 @@ export default function CreateExplorer(){
  {tab==="gear"&&<><label className="ex-label">Backpack</label><Swatches values={colors.pack} value={e.pack} onChange={pack=>update({pack})}/>
  </>}
  {tab==="details"&&<><label className="ex-label" htmlFor="explorer-name">Explorer Name</label><input id="explorer-name" maxLength={28} value={e.name} onChange={event=>update({name:event.target.value})}/></>}
- <button className="ex-save" disabled={busy} onClick={save}>{busy?"Saving…":"Save My Explorer"}</button>
+ <button className="ex-save" disabled={busy||listState!=="ready"} onClick={save}>{busy?"Saving…":e.id?"Save Changes":"Save My Explorer"}</button>
  {message&&<p role="status">{message} {needsLogin&&<Link href="/login">Sign in</Link>}</p>}
  {saved&&<div className="ex-success" role="status">✓ Explorer saved to your account. <Link href="/adventure/create">Build Your Adventure →</Link></div>}
  <p className="ex-note">First interactive prototype: layered vector character. Character art is still a functional placeholder. Male and female base selection is stored, but the approved character artwork is not yet integrated.</p>
