@@ -38,7 +38,29 @@ export default function CreateExplorer(){
  const [e,setE]=useState<Explorer>(initial),[saved,setSaved]=useState(false);
  const [tab,setTab]=useState<"look"|"outfit"|"gear"|"details">("look");
  const [busy,setBusy]=useState(false),[message,setMessage]=useState(""),[needsLogin,setNeedsLogin]=useState(false);
- useEffect(()=>{setE(initial)},[]);
+ const [identity,setIdentity]=useState<{name:string; signedIn:boolean}|null>(null);
+ useEffect(()=>{
+ let alive=true;
+ let version=0;
+ const client=createClient();
+ async function loadIdentity(){
+ const current=++version;
+ try{
+ const {data:{user},error}=await client.auth.getUser();
+ if(!alive||current!==version)return;
+ if(error||!user){setIdentity({name:"Guest Explorer",signedIn:false});return;}
+ const {data:profile}=await client.from("profiles").select("display_name").eq("id",user.id).maybeSingle();
+ if(alive&&current===version)setIdentity({name:profile?.display_name?.trim()||"Explorer",signedIn:true});
+ }catch{if(alive&&current===version)setIdentity(null);}
+ }
+ void loadIdentity();
+ const {data:{subscription}}=client.auth.onAuthStateChange((event)=>{
+ if(event==="SIGNED_OUT"){version++;setIdentity({name:"Guest Explorer",signedIn:false});setE(initial);setSaved(false);}
+ else if(event==="SIGNED_IN")void setTimeout(()=>{if(alive)void loadIdentity()},0);
+ });
+ window.addEventListener("focus",loadIdentity);
+ return()=>{alive=false;subscription.unsubscribe();window.removeEventListener("focus",loadIdentity);};
+ },[]);
  const update=(patch:Partial<Explorer>)=>{if(busy)return;setE(v=>({...v,...patch}));setSaved(false)};
  const save=async()=>{
  if(busy)return;
@@ -58,6 +80,11 @@ export default function CreateExplorer(){
  };
  return <main className="ex-page"><div className="ex-shell">
  <header className="ex-header"><Link href="/">← Home</Link><span>ROAMLAB · EXPLORER STUDIO</span></header>
+ <section aria-label="Current account" style={{display:"flex",alignItems:"center",gap:12,padding:"14px 0",borderBottom:"1px solid #70523a",marginBottom:16}}>
+ <span aria-hidden="true" style={{display:"grid",placeItems:"center",width:44,height:44,borderRadius:"50%",background:"#59402b",color:"#e8ad72",flexShrink:0}}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>
+ <div style={{flex:1,minWidth:0,overflowWrap:"anywhere"}}><small>{identity?.signedIn?"Welcome back":identity?"Welcome, explorer":"Account"}</small><div style={{fontWeight:600}}>{identity?.name??"Checking account…"}</div>{identity&&<small style={{color:identity.signedIn?"#a9c5a1":"#e9c69e"}}>{identity.signedIn?"Signed in":"Guest mode"}</small>}</div>
+ <Link href={identity?.signedIn?"/me":"/login"} style={{border:"1px solid #a87950",borderRadius:6,padding:"10px 14px",color:"#e9c69e",textDecoration:"none",flexShrink:0}}>{identity?.signedIn?"ME":"Sign In"}</Link>
+ </section>
  <div className="ex-heading"><p>CREATE YOUR EXPLORER</p><h1>Make your own legend.</h1><p>One explorer. Every adventure. Unmistakably yours.</p></div>
  <div className="ex-preview"><div className="ex-sun"/><div className="ex-mountains"/><ExplorerFigure e={e}/><span className="ex-preview-label">LIVE CHARACTER PREVIEW</span></div>
  <div className="ex-controls"><nav className="ex-tabs" aria-label="Explorer customization">{(["look","outfit","gear","details"] as const).map(t=><button type="button" key={t} aria-pressed={tab===t} className={tab===t?"active":""} onClick={()=>setTab(t)}>{t}</button>)}</nav>
