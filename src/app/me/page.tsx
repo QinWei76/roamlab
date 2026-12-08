@@ -1,3 +1,6 @@
+import AccountStatus from "../../components/auth/AccountStatus";
+import { createClient } from "../../lib/supabase/server";
+import { redirect } from "next/navigation";
 import { PageShell, InteractiveButton } from "../../components/shared/RoamShell";
 const groups = [
   {
@@ -165,4 +168,4 @@ const groups = [
     ]
   }
 ];
-export default function Page() { return <PageShell title="My RoamLab" activePath="/me"><p>Your explorer, adventures, collections and personal space.</p>{groups.map(group => <section key={group.title} style={{marginTop:28}}><h2 style={{fontSize:14,letterSpacing:"0.12em",color:"#e8ad72",marginBottom:12}}>{group.title}</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 145px),1fr))",gap:12}}>{group.items.map(item => <InteractiveButton key={item.href} href={item.href}>{item.label}</InteractiveButton>)}</div></section>)}</PageShell>; }
+export default async function Page() { const client=await createClient(); const {data:{user},error}=await client.auth.getUser(); if(error||!user)redirect("/login"); return <PageShell title="My RoamLab" activePath="/me"><p>Your explorer, adventures, collections and personal space.</p><AccountStatus email={user.email ?? "Explorer"}/>{groups.map(group => <section key={group.title} style={{marginTop:28}}><h2 style={{fontSize:14,letterSpacing:"0.12em",color:"#e8ad72",marginBottom:12}}>{group.title}</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 145px),1fr))",gap:12}}>{group.items.map(item => <InteractiveButton key={item.href} href={item.href}>{item.label}</InteractiveButton>)}</div></section>)}</PageShell>; }
