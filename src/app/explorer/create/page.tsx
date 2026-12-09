@@ -46,6 +46,7 @@ export default function CreateExplorer(){
  const [rows,setRows]=useState<ExplorerRow[]>([]);
  const [listState,setListState]=useState<"loading"|"ready"|"error">("loading");
  const [dirty,setDirty]=useState(false);
+ const [editorVersion,setEditorVersion]=useState(0);
  const owner=useRef<string|null>(null);
  const loaded=useRef(false);
  const [identity,setIdentity]=useState<{name:string; signedIn:boolean}|null>(null);
@@ -103,7 +104,7 @@ export default function CreateExplorer(){
  if(busy||listState!=="ready")return;
  if(dirty&&!window.confirm("Discard unsaved changes?"))return;
  const item=rows.find(x=>x.id===id);
- setE(item?fromRow(item):{...initial});setDirty(false);setSaved(false);setMessage("");setTab("look");
+ setE(item?fromRow(item):{...initial,id:"",name:""});setEditorVersion(v=>v+1);setDirty(false);setSaved(false);setMessage("");setTab("look");
  }
  return <main className="ex-page"><div className="ex-shell">
  <header className="ex-header"><Link href="/">← Home</Link><span>ROAMLAB · EXPLORER STUDIO</span></header>
@@ -118,12 +119,12 @@ export default function CreateExplorer(){
  <select id="saved-explorer" value={e.id} disabled={busy} onChange={event=>choose(event.target.value)} style={{width:"100%",padding:12,background:"#30271f",color:"#f5e8d3",border:"1px solid #a87950",borderRadius:6}}>
  <option value="">New Explorer</option>{rows.map(item=><option key={item.id} value={item.id}>{item.name} · {item.id.slice(0,8)}{item.is_active?" · Active":""}</option>)}
  </select>
- <div className="ex-options" style={{marginTop:12}}><button disabled={busy} onClick={()=>choose("")}>+ New Explorer</button></div>
+ <div className="ex-options" style={{marginTop:12}}><button type="button" disabled={busy} onClick={()=>choose("")}>+ New Explorer</button></div>
  <p role="status">{e.id?"Editing saved explorer":"Creating new explorer"}{dirty?" · Unsaved changes":""}</p>
  </>}
  </section>}
  <div className="ex-heading"><p>CREATE YOUR EXPLORER</p><h1>Make your own legend.</h1><p>One explorer. Every adventure. Unmistakably yours.</p></div>
- <div style={{margin:"12px 0 18px"}}><label className="ex-label" htmlFor="explorer-name">Explorer Name *</label><input id="explorer-name" maxLength={28} required placeholder="Give your explorer a name" value={e.name} disabled={busy||listState==="loading"} onChange={event=>update({name:event.target.value})} style={{width:"100%",boxSizing:"border-box",padding:12,border:"1px solid #a87950",borderRadius:8,background:"#30271f",color:"#f5e8d3",font:"inherit"}}/><small style={{display:"block",marginTop:6,color:"#e9c69e"}}>Choose a name that makes this explorer yours.</small></div>
+ <div style={{margin:"12px 0 18px"}}><label className="ex-label" htmlFor="explorer-name">Explorer Name *</label><input key={editorVersion} id="explorer-name" autoComplete="off" maxLength={28} required placeholder="Give your explorer a name" value={e.name} disabled={busy||listState==="loading"} onChange={event=>update({name:event.target.value})} style={{width:"100%",boxSizing:"border-box",padding:12,border:"1px solid #a87950",borderRadius:8,background:"#30271f",color:"#f5e8d3",font:"inherit"}}/><small style={{display:"block",marginTop:6,color:"#e9c69e"}}>Choose a name that makes this explorer yours.</small></div>
  <div className="ex-preview"><div className="ex-sun"/><div className="ex-mountains"/><ExplorerFigure e={e}/><span className="ex-preview-label">LIVE CHARACTER PREVIEW</span></div>
  <div className="ex-controls"><nav className="ex-tabs" aria-label="Explorer customization">{(["look","outfit","gear","details"] as const).map(t=><button type="button" key={t} aria-pressed={tab===t} className={tab===t?"active":""} onClick={()=>setTab(t)}>{t}</button>)}</nav>
  {tab==="look"&&<><label className="ex-label">Explorer Base</label><div className="ex-options">{([{id:"original-male",label:"Original Male"},{id:"original-female",label:"Original Female"}] as const).map(v=><button key={v.id} className={e.base===v.id?"active":""} onClick={()=>update({base:v.id})}>{v.label}</button>)}</div><label className="ex-label">Body Type</label><div className="ex-options">{(["compact","classic","tall"] as const).map(v=><button key={v} className={e.body===v?"active":""} onClick={()=>update({body:v})}>{v}</button>)}</div>
