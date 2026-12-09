@@ -7,7 +7,7 @@ import "./explorer.css";
 type Explorer = { base:"original-male"|"original-female"; id:string; name:string; body:"compact"|"classic"|"tall"; skin:string; hairStyle:"short"|"swept"|"curly"|"long"; hairColor:string; beard:"none"|"stubble"|"mustache"|"goatee"|"short"|"full"; beardColor:string; jacket:string; pants:string; pack:string };
 
 const colors={skin:["#F1C7A4","#DDA47E","#B97855","#875238","#543628"],hair:["#28211F","#503629","#8F593A","#D9B66E","#B95D35","#B8B9BB","#EEE9DF","#6B8DAA"],jacket:["#C87836","#5B785E","#5C7189","#A65B4A","#D1B98D"],pants:["#4C5148","#5B493D","#697282","#B49B7A"],pack:["#61745C","#B47B45","#4E6575","#8C554B"]};
-const initial:Explorer={base:"original-male",id:"",name:"My Explorer",body:"classic",skin:colors.skin[1],hairStyle:"swept",hairColor:colors.hair[1],beard:"none",beardColor:colors.hair[1],jacket:colors.jacket[0],pants:colors.pants[0],pack:colors.pack[0]};
+const initial:Explorer={base:"original-male",id:"",name:"",body:"classic",skin:colors.skin[1],hairStyle:"swept",hairColor:colors.hair[1],beard:"none",beardColor:colors.hair[1],jacket:colors.jacket[0],pants:colors.pants[0],pack:colors.pack[0]};
 type ExplorerRow={id:string;name:string;base_model:Explorer["base"];appearance:Partial<Explorer>|null;outfit:Partial<Explorer>|null;equipment:Partial<Explorer>|null;updated_at:string;is_active:boolean};
 function fromRow(row:ExplorerRow):Explorer {
  const a=row.appearance??{},o=row.outfit??{},g=row.equipment??{};
@@ -90,7 +90,7 @@ export default function CreateExplorer(){
  if(authError||!user){setNeedsLogin(true);setMessage("Sign in to save your explorer.");return;}
  if(owner.current!==user.id){setMessage("Account changed. Reload the page before saving.");return;}
  const name=e.name.trim();
- if(!name){setMessage("Please enter an explorer name.");return;}
+ if(!name){setMessage("Please enter an explorer name.");const input=document.getElementById("explorer-name");input?.scrollIntoView({block:"center"});input?.focus();return;}
  const row={user_id:user.id,name,base_model:e.base,appearance:{body:e.body,skin:e.skin,hairStyle:e.hairStyle,hairColor:e.hairColor,beard:e.beard,beardColor:e.beardColor},outfit:{jacket:e.jacket,pants:e.pants},equipment:{pack:e.pack}};
  const query=e.id?client.from("explorers").update(row).eq("id",e.id).eq("user_id",user.id):client.from("explorers").insert(row);
  const {data,error}=await query.select("id,name,base_model,appearance,outfit,equipment,updated_at,is_active").single();
@@ -123,6 +123,7 @@ export default function CreateExplorer(){
  </>}
  </section>}
  <div className="ex-heading"><p>CREATE YOUR EXPLORER</p><h1>Make your own legend.</h1><p>One explorer. Every adventure. Unmistakably yours.</p></div>
+ <div style={{margin:"12px 0 18px"}}><label className="ex-label" htmlFor="explorer-name">Explorer Name *</label><input id="explorer-name" maxLength={28} required placeholder="Give your explorer a name" value={e.name} disabled={busy||listState==="loading"} onChange={event=>update({name:event.target.value})} style={{width:"100%",boxSizing:"border-box",padding:12,border:"1px solid #a87950",borderRadius:8,background:"#30271f",color:"#f5e8d3",font:"inherit"}}/><small style={{display:"block",marginTop:6,color:"#e9c69e"}}>Choose a name that makes this explorer yours.</small></div>
  <div className="ex-preview"><div className="ex-sun"/><div className="ex-mountains"/><ExplorerFigure e={e}/><span className="ex-preview-label">LIVE CHARACTER PREVIEW</span></div>
  <div className="ex-controls"><nav className="ex-tabs" aria-label="Explorer customization">{(["look","outfit","gear","details"] as const).map(t=><button type="button" key={t} aria-pressed={tab===t} className={tab===t?"active":""} onClick={()=>setTab(t)}>{t}</button>)}</nav>
  {tab==="look"&&<><label className="ex-label">Explorer Base</label><div className="ex-options">{([{id:"original-male",label:"Original Male"},{id:"original-female",label:"Original Female"}] as const).map(v=><button key={v.id} className={e.base===v.id?"active":""} onClick={()=>update({base:v.id})}>{v.label}</button>)}</div><label className="ex-label">Body Type</label><div className="ex-options">{(["compact","classic","tall"] as const).map(v=><button key={v} className={e.body===v?"active":""} onClick={()=>update({body:v})}>{v}</button>)}</div>
@@ -137,7 +138,7 @@ export default function CreateExplorer(){
  </>}
  {tab==="gear"&&<><label className="ex-label">Backpack</label><Swatches values={colors.pack} value={e.pack} onChange={pack=>update({pack})}/>
  </>}
- {tab==="details"&&<><label className="ex-label" htmlFor="explorer-name">Explorer Name</label><input id="explorer-name" maxLength={28} value={e.name} onChange={event=>update({name:event.target.value})}/></>}
+ {tab==="details"&&<><p>Explorer name: {e.name.trim()||"Not named yet"}</p><button className="ex-link" onClick={()=>{const input=document.getElementById("explorer-name");input?.scrollIntoView({block:"center"});input?.focus();}}>Edit Explorer Name</button></>}
  <button className="ex-save" disabled={busy||listState!=="ready"} onClick={save}>{busy?"Saving…":e.id?"Save Changes":"Save My Explorer"}</button>
  {message&&<p role="status">{message} {needsLogin&&<Link href="/login">Sign in</Link>}</p>}
  {saved&&<div className="ex-success" role="status">✓ Explorer saved to your account. <Link href="/adventure/create">Build Your Adventure →</Link></div>}
