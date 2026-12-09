@@ -69,7 +69,7 @@ export default function CreateExplorer(){
  if(listError){setListState("error");return;}
  const items=(data??[]) as ExplorerRow[];
  setRows(items);setListState("ready");
- if(!loaded.current){loaded.current=true;const first=items.find(x=>x.is_active)??items[0];if(first)setE(fromRow(first));}
+ if(!loaded.current){loaded.current=true;const requested=new URLSearchParams(window.location.search).get("edit");const first=requested==="new"?undefined:requested?items.find(x=>x.id===requested):items.find(x=>x.is_active)??items[0];if(first)setE(fromRow(first));else if(requested&&requested!=="new")setMessage("Explorer not found in your account.");}
 
  }catch{if(alive&&current===version)setIdentity(null);}
  }
